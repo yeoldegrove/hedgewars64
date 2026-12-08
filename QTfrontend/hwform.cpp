@@ -106,6 +106,7 @@
 
 #include "MessageDialog.h"
 #include "DataManager.h"
+#include "physfs.h"
 #include "AutoUpdater.h"
 
 #ifdef Q_OS_WIN
@@ -537,16 +538,37 @@ namespace {
 QStringList readNerdyNames(const QString & fileName)
 {
     QStringList names;
-    QFile file(QString("physfs://Names/%1").arg(fileName));
-    if (file.open(QIODevice::ReadOnly | QIODevice::Text))
+    const QByteArray path = QString("Names/%1").arg(fileName).toUtf8();
+    PHYSFS_file * file = PHYSFS_openRead(path.constData());
+    if (file == nullptr)
+        return names;
+
+    QByteArray data;
+    const PHYSFS_sint64 size = PHYSFS_fileLength(file);
+    if (size > 0)
     {
-        QTextStream in(&file);
-        while (!in.atEnd())
-        {
-            const QString line = in.readLine().trimmed();
-            if (!line.isEmpty())
-                names.append(line);
-        }
+        data.resize(static_cast<int>(size));
+        const PHYSFS_sint64 read = PHYSFS_readBytes(file, data.data(), size);
+        if (read >= 0)
+            data.truncate(static_cast<int>(read));
+        else
+            data.clear();
+    }
+    else
+    {
+        char buffer[4096];
+        PHYSFS_sint64 read;
+        while ((read = PHYSFS_readBytes(file, buffer, sizeof(buffer))) > 0)
+            data.append(buffer, static_cast<int>(read));
+    }
+    PHYSFS_close(file);
+
+    const QStringList lines = QString::fromUtf8(data).split(QLatin1Char('\n'));
+    for (const QString & line : lines)
+    {
+        const QString trimmed = line.trimmed();
+        if (!trimmed.isEmpty())
+            names.append(trimmed);
     }
     return names;
 }

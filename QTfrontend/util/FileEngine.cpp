@@ -240,7 +240,11 @@ void FileEngine::setFileName(const QString &file)
 
 bool FileEngine::atEnd() const
 {
-    return PHYSFS_eof(m_handle) != 0;
+    if (m_handle == nullptr)
+        return true;
+    if (PHYSFS_eof(m_handle) != 0)
+        return true;
+    return (m_size > 0) && (PHYSFS_tell(m_handle) >= m_size);
 }
 
 qint64 FileEngine::read(char *data, qint64 maxlen)
