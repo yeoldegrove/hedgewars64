@@ -2245,6 +2245,8 @@ begin
     bSelected:= false;
     bShowFinger:= false;
     TurnArrowStart:= 0;
+    TurnArrowX:= 0;
+    TurnArrowY:= 0;
     Frames:= 0;
     WorldDx:= -512;
     WorldDy:= -256;

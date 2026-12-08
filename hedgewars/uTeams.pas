@@ -469,7 +469,11 @@ else
         bShowFinger:= true;
     end;
 if TurnTimeLeft > 0 then
+    begin
     TurnArrowStart:= RealTicks;
+    TurnArrowX:= hwRound(CurrentHedgehog^.Gear^.X);
+    TurnArrowY:= hwRound(CurrentHedgehog^.Gear^.Y);
+    end;
 
 IsGetAwayTime:= false;
 

@@ -2578,6 +2578,7 @@ var
     bSelected: boolean;
     bShowFinger: boolean;
     TurnArrowStart: LongWord;
+    TurnArrowX, TurnArrowY: LongInt;
     bShowSwitcher: boolean;
     Frames: Longword;
     WaterColor, DeepWaterColor: TSDL_Color;

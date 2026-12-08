@@ -240,24 +240,34 @@ if TeamsArray[t] <> nil then
 end;
 
 procedure RenderTurnArrow(tx, ty: LongInt);
+const
+    scale = 6;
+    totalLength = 44 * scale;
+    headHeight = 24 * scale;
+    headHalfWidth = 14 * scale;
 var tipY, topY: LongInt;
 begin
     tipY := ty;
-    if tipY < ViewTopY + 16 then
-        tipY := ViewTopY + 16;
+    if tipY < ViewTopY + headHeight + 8 then
+        tipY := ViewTopY + headHeight + 8;
     if tipY > ViewBottomY - 8 then
         tipY := ViewBottomY - 8;
-    topY := Max(ViewTopY + 4, tipY - 44);
+    topY := Max(ViewTopY + 4, tipY - totalLength);
+
+    if tx - headHalfWidth < ViewLeftX + 4 then
+        tx := ViewLeftX + headHalfWidth + 4;
+    if tx + headHalfWidth > ViewRightX - 4 then
+        tx := ViewRightX - headHalfWidth - 4;
 
     // black outline
-    DrawLineOnScreen(tx, topY, tx, tipY - 12, 11, 0, 0, 0, $FF);
-    DrawLineOnScreen(tx - 14, tipY - 24, tx, tipY, 11, 0, 0, 0, $FF);
-    DrawLineOnScreen(tx + 14, tipY - 24, tx, tipY, 11, 0, 0, 0, $FF);
+    DrawLineOnScreen(tx, topY, tx, tipY - 12 * scale, 11 * scale, 0, 0, 0, $FF);
+    DrawLineOnScreen(tx - headHalfWidth, tipY - headHeight, tx, tipY, 11 * scale, 0, 0, 0, $FF);
+    DrawLineOnScreen(tx + headHalfWidth, tipY - headHeight, tx, tipY, 11 * scale, 0, 0, 0, $FF);
 
     // bold red arrow
-    DrawLineOnScreen(tx, topY, tx, tipY - 12, 7, $FF, 0, 0, $FF);
-    DrawLineOnScreen(tx - 14, tipY - 24, tx, tipY, 7, $FF, 0, 0, $FF);
-    DrawLineOnScreen(tx + 14, tipY - 24, tx, tipY, 7, $FF, 0, 0, $FF);
+    DrawLineOnScreen(tx, topY, tx, tipY - 12 * scale, 7 * scale, $FF, 0, 0, $FF);
+    DrawLineOnScreen(tx - headHalfWidth, tipY - headHeight, tx, tipY, 7 * scale, $FF, 0, 0, $FF);
+    DrawLineOnScreen(tx + headHalfWidth, tipY - headHeight, tx, tipY, 7 * scale, $FF, 0, 0, $FF);
 end;
 
 procedure RenderFinger(Gear: PGear; ox, oy: LongInt);
@@ -266,7 +276,10 @@ var HH: PHedgehog;
     dAngle: real;
     showTurnArrow: boolean;
 begin
-    showTurnArrow:= (TurnArrowStart <> 0) and (RealTicks - TurnArrowStart < 5000);
+    showTurnArrow:= (TurnArrowStart <> 0)
+        and ((RealTicks - TurnArrowStart) < 10000)
+        and (Abs(hwRound(Gear^.X) - TurnArrowX) <= 2)
+        and (Abs(hwRound(Gear^.Y) - TurnArrowY) <= 2);
     HH:= Gear^.Hedgehog;
     if HH^.Unplaced then
         exit;
