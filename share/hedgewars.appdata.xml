@@ -52,7 +52,6 @@
  <binary>hedgewars</binary>
  <binary>hedgewars-server</binary>
  <binary>hwengine</binary>
- <id>org.hedgewars.Hedgewars64.desktop</id>
 </provides>
  <screenshots>
   <screenshot type="default">
