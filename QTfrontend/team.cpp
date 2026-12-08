@@ -65,7 +65,7 @@ HWTeam::HWTeam(const QStringList& strLst) :
     , m_isMissionTeam(false)
 {
     // net teams are configured from QStringList
-    if(strLst.size() != 23) throw HWTeamConstructException();
+    if(strLst.size() != 15) throw HWTeamConstructException();
     m_name = strLst[0];
     m_grave = strLst[1];
     m_fort = strLst[2];
@@ -279,7 +279,7 @@ QStringList HWTeam::teamGameConfig(quint32 InitHealth) const
     if(!m_owner.isEmpty())
         sl.push_back(QString("eowner ") + m_owner);
 
-    for (int t = 0; t < m_numHedgehogs; t++)
+    for (int t = 0; t < m_numHedgehogs && t < m_hedgehogs.size(); t++)
     {
         sl.push_back(QString(cmdAddHog + " %1 %2 %3")
                      .arg(QString::number(m_difficulty),
@@ -442,6 +442,10 @@ unsigned char HWTeam::numHedgehogs() const
 }
 void HWTeam::setNumHedgehogs(unsigned char num)
 {
+    if (num < 1)
+        num = 1;
+    if (num > HEDGEHOGS_PER_TEAM)
+        num = HEDGEHOGS_PER_TEAM;
     m_numHedgehogs = num;
 }
 

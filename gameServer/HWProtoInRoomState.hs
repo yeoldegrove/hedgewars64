@@ -106,7 +106,7 @@ handleCmd_inRoom ("CFG" : paramName : paramStrs)
 
 
 handleCmd_inRoom ("ADD_TEAM" : tName : color : grave : fort : voicepack : flag : difStr : hhsInfo)
-    | length hhsInfo /= 16 = return [ProtocolError $ loc "Corrupted hedgehogs info!"]
+    | length hhsInfo /= 8 = return [ProtocolError $ loc "Corrupted hedgehogs info!"]
     | otherwise = do
         rm <- thisRoom
         cl <- thisClient
@@ -118,7 +118,7 @@ handleCmd_inRoom ("ADD_TEAM" : tName : color : grave : fort : voicepack : flag :
             if clientProto cl < 42 then
                 return color
                 else
-                liftM (head . (L.\\) (map B.singleton ['0'..]) . map teamcolor . teams) thisRoom
+                liftM (head . (L.\\) (map (B.pack . show) [0..]) . map teamcolor . teams) thisRoom
         let roomTeams = teams rm
         let hhNum = newTeamHHNum roomTeams $
                 if not $ null roomTeams then
@@ -412,7 +412,7 @@ handleCmd_inRoom ["MAXTEAMS", n] = do
     if not $ isMaster cl then
         return [Warning $ loc "You're not the room master!"]
     else if m < 2 || m > cMaxTeams then
-        return [Warning $ loc "/maxteams: specify number from 2 to 8"]
+        return [Warning $ loc "/maxteams: specify number from 2 to 64"]
     else
         return [ModifyRoom (\r -> r{teamsNumberLimit = m})]
 
@@ -525,7 +525,7 @@ handleCmd_inRoom ["CALLVOTE", "NEWSEED", _] = handleCmd_inRoom ["CALLVOTE", "NEW
 
 handleCmd_inRoom ["CALLVOTE", "HEDGEHOGS"] = do
     cl <- thisClient
-    return [Warning $ loc "/callvote hedgehogs: Specify number from 1 to 8."]
+    return [Warning $ loc "/callvote hedgehogs: Specify number from 1 to 4."]
 
 
 handleCmd_inRoom ["CALLVOTE", "HEDGEHOGS", hhs] = do
@@ -535,7 +535,7 @@ handleCmd_inRoom ["CALLVOTE", "HEDGEHOGS", hhs] = do
     if h > 0 && h <= cHogsPerTeam then
         startVote $ VoteHedgehogsPerTeam h
         else
-        return [Warning $ loc "/callvote hedgehogs: Specify number from 1 to 8."]
+        return [Warning $ loc "/callvote hedgehogs: Specify number from 1 to 4."]
 
 handleCmd_inRoom ["CALLVOTE", _] = handleCmd_inRoom ["CALLVOTE"]
 handleCmd_inRoom ["CALLVOTE", _, _] = handleCmd_inRoom ["CALLVOTE"]

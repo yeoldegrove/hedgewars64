@@ -22,9 +22,10 @@
 #include <QPainter>
 
 #include "frameTeam.h"
+#include "hwconsts.h"
 
 CHedgehogerWidget::CHedgehogerWidget(const QImage& im, const QImage& img, QWidget * parent) :
-    ItemNum(im, img, parent, 1)
+    ItemNum(im, img, parent, 1, HEDGEHOGS_PER_TEAM)
 {
     // TODO: maxHedgehogsPerGame doesn't reset properly and won't match map limits for now
     /*if(parent) {
@@ -40,18 +41,20 @@ CHedgehogerWidget::CHedgehogerWidget(const QImage& im, const QImage& img, QWidge
 
 void CHedgehogerWidget::incItems()
 {
-    //if (pOurFrameTeams->overallHedgehogs < pOurFrameTeams->maxHedgehogsPerGame) {
-    numItems++;
-    //pOurFrameTeams->overallHedgehogs++;
-    emit hedgehogsNumChanged();
-    //}
+    if (numItems < maxItems)
+    {
+        numItems++;
+        emit hedgehogsNumChanged();
+    }
 }
 
 void CHedgehogerWidget::decItems()
 {
-    numItems--;
-    //pOurFrameTeams->overallHedgehogs--;
-    emit hedgehogsNumChanged();
+    if (numItems > minItems)
+    {
+        numItems--;
+        emit hedgehogsNumChanged();
+    }
 }
 
 CHedgehogerWidget::~CHedgehogerWidget()
@@ -68,10 +71,12 @@ void CHedgehogerWidget::setNonInteractive()
 
 void CHedgehogerWidget::setHHNum(unsigned int num)
 {
-    /*unsigned int diff = num - numItems;
-    numItems += diff;
-    pOurFrameTeams->overallHedgehogs += diff;*/
-    numItems = num;
+    if (num < minItems)
+        numItems = minItems;
+    else if (num > maxItems)
+        numItems = maxItems;
+    else
+        numItems = num;
     repaint();
 }
 

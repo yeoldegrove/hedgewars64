@@ -317,7 +317,7 @@ static void flib_netconn_wrappedtick(flib_netconn *conn) {
                 }
             }
         } else if (!strcmp(cmd, "ADD_TEAM")) {
-            if(netmsg->partCount != 24 || conn->netconnState!=NETCONN_STATE_ROOM) {
+            if(netmsg->partCount != 16 || conn->netconnState!=NETCONN_STATE_ROOM) {
                 flib_log_w("Net: Bad ADD_TEAM message");
             } else {
                 flib_team *team = flib_team_from_netmsg(netmsg->parts+1);

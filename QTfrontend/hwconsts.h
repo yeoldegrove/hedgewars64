@@ -75,7 +75,7 @@ extern int years_since_foundation;
 
 #define NETGAME_DEFAULT_SERVER "netserver.hedgewars.org"
 #define NETGAME_DEFAULT_PORT 46631
-#define HEDGEHOGS_PER_TEAM 8
+#define HEDGEHOGS_PER_TEAM 4
 
 //Selected engine exit codes, see hedgewars/uConsts.pas
 #define HWENGINE_EXITCODE_OK 0

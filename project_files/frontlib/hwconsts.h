@@ -33,12 +33,12 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#define HEDGEHOGS_PER_TEAM 8
+#define HEDGEHOGS_PER_TEAM 4
 #define DEFAULT_HEDGEHOG_COUNT 4
 #define DEFAULT_COLOR_INDEX 0
 
 #define NETGAME_DEFAULT_PORT 46631
-#define PROTOCOL_VERSION 42
+#define PROTOCOL_VERSION 60
 #define MIN_SERVER_VERSION 1
 
 //! Used for sending scripts to the engine

@@ -28,7 +28,7 @@
 #include <stddef.h>
 
 /**
- * Create a new team from this 23-part net message
+ * Create a new team from this 15-part net message
  */
 flib_team *flib_team_from_netmsg(char **parts);
 

@@ -183,12 +183,12 @@ const
     RGB_LUMINANCE_BLUE   = 0.072169;
 
     // hedgehog info
-    cMaxTeams        = 8; // maximum number of teams
-    cMaxHHIndex      = 7; // maximum hedgehog index (counting starts at 0)
+    cMaxTeams        = 64; // maximum number of teams
+    cMaxHHIndex      = 3; // maximum hedgehog index (counting starts at 0)
                           // NOTE: If you change cMaxHHIndex, also change cMaxHogHealth!
     cMaxHHs          = cMaxTeams * (cMaxHHIndex+1); // maximum number of hogs
 
-    cClanColors      = 9; // number of possible clan colors
+    cClanColors      = 64; // number of possible clan colors
 
     cMaxEdgePoints = 32768;
 
@@ -198,7 +198,7 @@ const
     cHHRadius = 9; // hedgehog radius
     cHHStepTicks = 29;
 
-    cMaxHogHealth = 268435455; // maximum hedgehog health
+    cMaxHogHealth = 536870911; // maximum hedgehog health
     // cMaxHogHealth was calculated by: High(LongInt) div (cMaxHHIndex+1);
 
     ouchDmg = 55;        // least amount of damage a hog must take in one blow for sndOuch to play
