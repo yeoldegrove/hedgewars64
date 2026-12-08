@@ -143,7 +143,11 @@ if not TeamsGameOver then
                     else if (TeamsNumber = 6) then
                         s:= FormatA(trmsg[TMsgStrId(sidWinner6)], ts[0], ts[1], ts[2], ts[3], ts[4], ts[5])
                     else if (TeamsNumber = 7) then
-                        s:= FormatA(trmsg[TMsgStrId(sidWinner7)], ts[0], ts[1], ts[2], ts[3], ts[4], ts[5], ts[6]);
+                        s:= FormatA(trmsg[TMsgStrId(sidWinner7)], ts[0], ts[1], ts[2], ts[3], ts[4], ts[5], ts[6])
+                    else
+                        // Keep the victory caption non-empty when more than seven teams win.
+                        s:= FormatA(trmsg[TMsgStrId(sidWinner7)], ts[0], ts[1], ts[2], ts[3], ts[4], ts[5], ts[6])
+                            + ' +' + IntToStr(TeamsNumber - 7) + ' more';
 
                 // The winner caption is the same as the stats message and not randomized
                 cap:= s;

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop">
- <id>hedgewars.desktop</id>
+ <id>org.hedgewars.Hedgewars64.desktop</id>
  <metadata_license>GFDL-1.2</metadata_license>
  <project_license>GPL-2.0</project_license>
- <name>Hedgewars</name>
+ <name>Hedgewars 64</name>
  <summary>Funny turn-based artillery game, featuring fighting Hedgehogs!</summary>
  <summary xml:lang="de">Lustiges zugbasiertes Artilleriespiel mit kämpfenden Igeln!</summary>
  <summary xml:lang="gd">Geama sabaid èibhinn le gràineagan a’ losgadh air a chèile tè mu seach!</summary>
@@ -48,11 +48,12 @@
    <li xml:lang="de">Baue deine eigene Karten, Kostüme und andere Werke ein</li>
   </ul>
  </description>
- <provides>
-  <binary>hedgewars</binary>
-  <binary>hedgewars-server</binary>
-  <binary>hwengine</binary>
- </provides>
+<provides>
+ <binary>hedgewars</binary>
+ <binary>hedgewars-server</binary>
+ <binary>hwengine</binary>
+ <id>org.hedgewars.Hedgewars64.desktop</id>
+</provides>
  <screenshots>
   <screenshot type="default">
     <caption>A classic Hedgewars match</caption>
@@ -95,4 +96,12 @@
  <url type="faq">https://hedgewars.org/faq</url>
  <url type="help">https://hedgewars.org/wiki.html</url>
  <developer_name>Hedgewars Project</developer_name>
+ <launchable type="desktop-id">org.hedgewars.Hedgewars64.desktop</launchable>
+ <releases>
+  <release version="1.0.3-64.1" date="2025-07-28"/>
+ </releases>
+ <content_rating type="oars-1.1">
+  <content_attribute id="violence-cartoon">moderate</content_attribute>
+  <content_attribute id="social-chat">intense</content_attribute>
+ </content_rating>
 </component>

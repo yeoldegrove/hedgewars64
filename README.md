@@ -1,6 +1,16 @@
-Hedgewars - a turn-based strategy game
-======================================
-[![Build Status](https://travis-ci.org/hedgewars/hw.svg)](https://travis-ci.org/hedgewars/hw)
+# Hedgewars 64
+
+## 64 teams, 4 hedgehogs per team
+
+This branch is based on the official Hedgewars 1.0.3 source commit
+`36be8c2a8` (the parent of the `1.0.3-release` tag commit) and extends the game
+to support **64 teams per match** with **at most 4 hedgehogs per team**
+(256 hedgehogs total). It also adds **64 team colors**, a multi-column team HUD
+and 72 seeded teams (64 human-playable plus 8 CPU) with nerdy names.
+
+The network protocol is bumped to **60**; unpatched 1.0.3 clients and old
+8-hog saves/demos are not compatible. Team files are seeded once per
+configuration and can be deleted or edited normally.
 
 Description
 -----------
@@ -10,7 +20,7 @@ game** but the real buzz is from watching the **devastation caused by those
 pesky hedgehogs** with those fantastic weapons—sneaky little blighters with
 a bad attitude!
 
-Each player controls a **team of up to 8 hedgehogs**. During the course of
+Each player controls a **team of up to 4 hedgehogs**. During the course of
 the game, players take turns with one of their hedgehogs. They then use
 whatever tools and weapons are available to **attack and kill the opponents'
 hedgehogs**, thereby winning the game.
