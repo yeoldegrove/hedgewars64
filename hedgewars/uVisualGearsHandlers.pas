@@ -611,7 +611,7 @@ if TeamsCount > 8 then
                   noHogs:= false;
           if (team^.TeamHealth > 0) and (noHogs = false) then
             begin
-            GetTeamHealthGridPosition(i, TeamsCount, nx, ny);
+            GetTeamHealthGridPosition(LongInt(i), LongInt(TeamsCount), nx, ny);
             team^.DrawHealthX:= nx;
             dy:= dy - ny
             end;

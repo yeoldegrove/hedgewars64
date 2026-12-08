@@ -332,7 +332,7 @@ for t:= 0 to Pred(ClansCount) do
 if TeamsCount > 8 then
     for t:= 0 to Pred(TeamsCount) do
         begin
-        GetTeamHealthGridPosition(t, TeamsCount, tx, ty);
+        GetTeamHealthGridPosition(t, LongInt(TeamsCount), tx, ty);
         TeamsArray[t]^.DrawHealthX:= tx;
         TeamsArray[t]^.DrawHealthY:= ty;
         end;
