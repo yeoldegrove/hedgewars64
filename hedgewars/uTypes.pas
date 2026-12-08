@@ -448,6 +448,7 @@ type
             TeamHealth: LongInt;
             TeamHealthBarHealth: LongInt;
             DrawHealthY: LongInt;
+            DrawHealthX: LongInt;
             AttackBar: LongWord;
             HedgehogsNumber: Longword;
             voicepack: PVoicepack;

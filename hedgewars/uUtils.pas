@@ -78,6 +78,8 @@ procedure AddFileLogRaw(s: pchar); cdecl;
 
 function  CheckNoTeamOrHH: boolean; inline;
 
+procedure GetTeamHealthGridPosition(Index, Count: LongInt; out X, Y: LongInt);
+
 function  GetLaunchX(at: TAmmoType; dir: LongInt; angle: LongInt): LongInt;
 function  GetLaunchY(at: TAmmoType; angle: LongInt): LongInt;
 
@@ -666,6 +668,34 @@ begin
 end;
 {$ENDIF}
 
+procedure GetTeamHealthGridPosition(Index, Count: LongInt; out X, Y: LongInt);
+var
+    cols, rows, maxCols, rowHeight, colWidth: LongInt;
+begin
+if Count < 1 then
+    begin
+    X:= 0;
+    Y:= -4;
+    exit;
+    end;
+
+rowHeight:= 20;
+colWidth:= cTeamHealthWidth + 80;
+maxCols:= Max(1, (cScreenWidth - 40) div colWidth);
+cols:= Min(maxCols, Count);
+rows:= (Count + cols - 1) div cols;
+
+if (rows * rowHeight > cScreenHeight - 40) and (cScreenHeight > 60) then
+    begin
+    rows:= Max(1, (cScreenHeight - 40) div rowHeight);
+    cols:= (Count + rows - 1) div rows;
+    if cols * colWidth > cScreenWidth - 40 then
+        colWidth:= Max(100, (cScreenWidth - 40) div cols);
+    end;
+
+X:= (Index div rows) * colWidth;
+Y:= -4 - (Index mod rows) * rowHeight;
+end;
 // this function is just to determine whether we are running on a limited screen device
 function isPhone: Boolean; inline;
 begin

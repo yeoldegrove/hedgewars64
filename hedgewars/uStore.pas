@@ -173,7 +173,7 @@ procedure WriteNames(Font: THWFont);
 var t: LongInt;
     i, maxLevel: LongInt;
     r: TSDL_Rect;
-    drY: LongInt;
+    drY, tx, ty: LongInt;
     texsurf, flagsurf, iconsurf: PSDL_Surface;
     foundBot: boolean;
     year, month, md : word;
@@ -328,6 +328,14 @@ for t:= 0 to Pred(TeamsCount) do
 for t:= 0 to Pred(ClansCount) do
     with ClansArray[t]^ do
         HealthTex:= makeHealthBarTexture(cTeamHealthWidth + 5, 19 * HDPIScaleFactor, Color);
+
+if TeamsCount > 8 then
+    for t:= 0 to Pred(TeamsCount) do
+        begin
+        GetTeamHealthGridPosition(t, TeamsCount, tx, ty);
+        TeamsArray[t]^.DrawHealthX:= tx;
+        TeamsArray[t]^.DrawHealthY:= ty;
+        end;
 
 GenericHealthTexture:= makeHealthBarTexture(cTeamHealthWidth + 5, 19 * HDPIScaleFactor, cWhiteColor)
 end;

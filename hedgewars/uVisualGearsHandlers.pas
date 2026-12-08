@@ -560,7 +560,7 @@ end;
 procedure doStepTeamHealthSorter(Gear: PVisualGear; Steps: Longword);
 var i: Longword;
     b, noHogs: boolean;
-    t, h: LongInt;
+    t, h, nx: LongInt;
 begin
 {$IFNDEF PAS2C}
 Steps:= Steps; // avoid compiler hint
@@ -601,16 +601,31 @@ if TeamsCount > 1 then
             end
     until b;
 
-t:= - 4;
-for i:= 0 to Pred(TeamsCount) do
+if TeamsCount > 8 then
+    for i:= 0 to Pred(TeamsCount) do
         with thexchar[i] do
           begin
           noHogs:= true;
           for h:= 0 to cMaxHHIndex do
-              // Check if all hogs are hidden
               if team^.Hedgehogs[h].Gear <> nil then
                   noHogs:= false;
-          // Skip team bar if all hogs are dead or hidden
+          if (team^.TeamHealth > 0) and (noHogs = false) then
+            begin
+            GetTeamHealthGridPosition(i, TeamsCount, nx, ny);
+            team^.DrawHealthX:= nx;
+            dy:= dy - ny
+            end;
+          end
+else
+    begin
+    t:= - 4;
+    for i:= 0 to Pred(TeamsCount) do
+        with thexchar[i] do
+          begin
+          noHogs:= true;
+          for h:= 0 to cMaxHHIndex do
+              if team^.Hedgehogs[h].Gear <> nil then
+                  noHogs:= false;
           if (team^.TeamHealth > 0) and (noHogs = false) then
             begin
             dec(t, team^.Clan^.HealthTex^.h + 2);
@@ -618,6 +633,7 @@ for i:= 0 to Pred(TeamsCount) do
             dy:= dy - ny
             end;
           end;
+    end;
 
 Gear^.Timer:= cSorterWorkTime;
 Gear^.doStep:= @doStepTeamHealthSorterWork;

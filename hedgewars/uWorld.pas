@@ -966,7 +966,7 @@ var t, i, h, v, smallScreenOffset, TeamHealthBarWidth : LongInt;
     hasVisibleHog: boolean;
     htex: PTexture;
 begin
-if VisibleTeamsCount * 20 > Longword(cScreenHeight) div 7 then  // take up less screen on small displays
+if (TeamsCount <= 8) and (VisibleTeamsCount * 20 > Longword(cScreenHeight) div 7) then  // take up less screen on small displays
     begin
     SetScale(1.5);
     smallScreenOffset:= cScreenHeight div 6;
@@ -998,13 +998,13 @@ for t:= 0 to Pred(TeamsCount) do
 
         // draw owner
         if OwnerTex <> nil then
-            DrawTexture(-OwnerTex^.w - NameTagTex^.w - 18, cScreenHeight + DrawHealthY + smallScreenOffset, OwnerTex);
+            DrawTexture(DrawHealthX - OwnerTex^.w - NameTagTex^.w - 18, cScreenHeight + DrawHealthY + smallScreenOffset, OwnerTex);
 
         // draw name
-        DrawTexture(-NameTagTex^.w - 16, cScreenHeight + DrawHealthY + smallScreenOffset, NameTagTex);
+        DrawTexture(DrawHealthX - NameTagTex^.w - 16, cScreenHeight + DrawHealthY + smallScreenOffset, NameTagTex);
 
         // draw flag
-        DrawTexture(-14, cScreenHeight + DrawHealthY + smallScreenOffset, FlagTex);
+        DrawTexture(DrawHealthX - 14, cScreenHeight + DrawHealthY + smallScreenOffset, FlagTex);
 
         TeamHealthBarWidth:= cTeamHealthWidth * TeamHealthBarHealth div MaxTeamHealth;
 
@@ -1013,12 +1013,12 @@ for t:= 0 to Pred(TeamsCount) do
         r.y:= 0;
         r.w:= 2 + TeamHealthBarWidth;
         r.h:= htex^.h;
-        DrawTextureFromRect(14, cScreenHeight + DrawHealthY + smallScreenOffset, @r, htex);
+        DrawTextureFromRect(DrawHealthX + 14, cScreenHeight + DrawHealthY + smallScreenOffset, @r, htex);
 
         // draw health bar's right border
         inc(r.x, cTeamHealthWidth + 2);
         r.w:= 3;
-        DrawTextureFromRect(TeamHealthBarWidth + 15, cScreenHeight + DrawHealthY + smallScreenOffset, @r, htex);
+        DrawTextureFromRect(DrawHealthX + TeamHealthBarWidth + 15, cScreenHeight + DrawHealthY + smallScreenOffset, @r, htex);
 
         // draw hedgehog health separators in team health bar
         h:= 0;
@@ -1028,23 +1028,23 @@ for t:= 0 to Pred(TeamsCount) do
                 inc(h, Hedgehogs[i].HealthBarHealth);
                 if (h < TeamHealthBarHealth) and (Hedgehogs[i].HealthBarHealth > 0) then
                     if (IsTooDarkToRead(Clan^.Color)) then
-                        DrawTexture(15 + h * TeamHealthBarWidth div TeamHealthBarHealth, cScreenHeight + DrawHealthY + smallScreenOffset + 1, SpritesData[sprSlider].Texture)
+                        DrawTexture(DrawHealthX + 15 + h * TeamHealthBarWidth div TeamHealthBarHealth, cScreenHeight + DrawHealthY + smallScreenOffset + 1, SpritesData[sprSlider].Texture)
                     else
-                        DrawTexture(15 + h * TeamHealthBarWidth div TeamHealthBarHealth, cScreenHeight + DrawHealthY + smallScreenOffset + 1, SpritesData[sprSliderInverted].Texture);
+                        DrawTexture(DrawHealthX + 15 + h * TeamHealthBarWidth div TeamHealthBarHealth, cScreenHeight + DrawHealthY + smallScreenOffset + 1, SpritesData[sprSliderInverted].Texture);
                 end;
 
         // draw Lua value, if set
         if (hasLuaTeamValue) then
-            DrawTexture(TeamHealthBarWidth + 22, cScreenHeight + DrawHealthY + smallScreenOffset, LuaTeamValueTex)
+            DrawTexture(DrawHealthX + TeamHealthBarWidth + 22, cScreenHeight + DrawHealthY + smallScreenOffset, LuaTeamValueTex)
         // otherwise, draw AI kill counter for gfAISurvival
         else if (GameFlags and gfAISurvival) <> 0 then
-            DrawTexture(TeamHealthBarWidth + 22, cScreenHeight + DrawHealthY + smallScreenOffset, AIKillsTex);
+            DrawTexture(DrawHealthX + TeamHealthBarWidth + 22, cScreenHeight + DrawHealthY + smallScreenOffset, AIKillsTex);
 
         // if highlighted, draw flag and other contents again to keep their colors
         // this approach should be faster than drawing all borders one by one tinted or not
         if highlight then
             begin
-            if VisibleTeamsCount * 100 > Longword(cScreenHeight) then
+            if (TeamsCount <= 8) and (VisibleTeamsCount * 100 > Longword(cScreenHeight)) then
                 Tint($FF,$FF,$FF,$80)
             else untint;
 
@@ -1053,32 +1053,32 @@ for t:= 0 to Pred(TeamsCount) do
             r.y:= 2;
             r.w:= NameTagTex^.w - 4;
             r.h:= NameTagTex^.h - 4;
-            DrawTextureFromRect(-NameTagTex^.w - 14, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, NameTagTex);
+            DrawTextureFromRect(DrawHealthX - NameTagTex^.w - 14, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, NameTagTex);
 
             if OwnerTex <> nil then
                 begin
                 r.w:= OwnerTex^.w - 4;
                 r.h:= OwnerTex^.h - 4;
-                DrawTextureFromRect(-OwnerTex^.w - NameTagTex^.w - 16, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, OwnerTex)
+                DrawTextureFromRect(DrawHealthX - OwnerTex^.w - NameTagTex^.w - 16, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, OwnerTex)
                 end;
 
             if (hasLuaTeamValue) then
                 begin
                 r.w:= LuaTeamValueTex^.w - 4;
                 r.h:= LuaTeamValueTex^.h - 4;
-                DrawTextureFromRect(TeamHealthBarWidth + 24, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, LuaTeamValueTex);
+                DrawTextureFromRect(DrawHealthX + TeamHealthBarWidth + 24, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, LuaTeamValueTex);
                 end
             else if (GameFlags and gfAISurvival) <> 0 then
                 begin
                 r.w:= AIKillsTex^.w - 4;
                 r.h:= AIKillsTex^.h - 4;
-                DrawTextureFromRect(TeamHealthBarWidth + 24, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, AIKillsTex);
+                DrawTextureFromRect(DrawHealthX + TeamHealthBarWidth + 24, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, AIKillsTex);
                 end;
 
             // draw flag
             r.w:= 22;
             r.h:= 15;
-            DrawTextureFromRect(-12, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, FlagTex);
+            DrawTextureFromRect(DrawHealthX - 12, cScreenHeight + DrawHealthY + smallScreenOffset + 2, @r, FlagTex);
             end
         // draw an arrow next to active team
         else if (CurrentTeam = TeamsArray[t]) and (TurnTimeLeft > 0) then
@@ -1087,11 +1087,11 @@ for t:= 0 to Pred(TeamsCount) do
             if OwnerTex <> nil then
                 h:= h - OwnerTex^.w - 4;
             if (IsTooDarkToRead(TeamsArray[t]^.Clan^.Color)) then
-                DrawSpriteRotatedF(sprFingerBackInv, h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFingerBackInv].Width div 4, 0, 1, -90)
+                DrawSpriteRotatedF(sprFingerBackInv, DrawHealthX + h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFingerBackInv].Width div 4, 0, 1, -90)
             else
-                DrawSpriteRotatedF(sprFingerBack, h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFingerBack].Width div 4, 0, 1, -90);
+                DrawSpriteRotatedF(sprFingerBack, DrawHealthX + h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFingerBack].Width div 4, 0, 1, -90);
             Tint(TeamsArray[t]^.Clan^.Color shl 8 or $FF);
-            DrawSpriteRotatedF(sprFinger, h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFinger].Width div 4, 0, 1, -90);
+            DrawSpriteRotatedF(sprFinger, DrawHealthX + h, cScreenHeight + DrawHealthY + smallScreenOffset + 2 + SpritesData[sprFinger].Width div 4, 0, 1, -90);
             untint;
             end;
         end;
