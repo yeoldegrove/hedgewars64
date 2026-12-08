@@ -669,32 +669,44 @@ end;
 {$ENDIF}
 
 procedure GetTeamHealthGridPosition(Index, Count: LongInt; out X, Y: LongInt);
+const
+    margin = 20;
+    rowHeight = 20;
+    leftExtent = 220;   // team name/flag drawn left of DrawHealthX
+    rightExtent = 170;  // health bar drawn right of DrawHealthX
 var
-    cols, rows, maxCols, rowHeight, colWidth: LongInt;
+    cols, rows, maxCols, maxRows, colWidth, gridWidth,
+    bottomY, totalHeight: LongInt;
 begin
-if Count < 1 then
+    if Count < 1 then
     begin
-    X:= 0;
-    Y:= -4;
-    exit;
+        X := 0;
+        Y := -4;
+        exit;
     end;
 
-rowHeight:= 20;
-colWidth:= cTeamHealthWidth + 80;
-maxCols:= Max(1, (cScreenWidth - 40) div colWidth);
-cols:= Min(maxCols, Count);
-rows:= (Count + cols - 1) div cols;
+    colWidth := cTeamHealthWidth + 80; // 208
+    maxCols := Max(1,
+        (cScreenWidth - 2 * margin - leftExtent - rightExtent) div colWidth + 1);
+    cols := Min(maxCols, Count);
+    rows := (Count + cols - 1) div cols;
 
-if (rows * rowHeight > cScreenHeight - 40) and (cScreenHeight > 60) then
+    maxRows := Max(1, (cScreenHeight - 2 * margin) div rowHeight);
+    if rows > maxRows then
     begin
-    rows:= Max(1, (cScreenHeight - 40) div rowHeight);
-    cols:= (Count + rows - 1) div rows;
-    if cols * colWidth > cScreenWidth - 40 then
-        colWidth:= Max(100, (cScreenWidth - 40) div cols);
+        rows := maxRows;
+        cols := Max(1, (Count + rows - 1) div rows);
+        colWidth := Max(cTeamHealthWidth + 16,
+            (cScreenWidth - 2 * margin - leftExtent - rightExtent) div Max(1, cols - 1));
     end;
 
-X:= (Index div rows) * colWidth;
-Y:= -4 - (Index mod rows) * rowHeight;
+    totalHeight := rows * rowHeight;
+    gridWidth := (cols - 1) * colWidth + leftExtent + rightExtent;
+    bottomY := Min(cScreenHeight - margin,
+                   (cScreenHeight + totalHeight) div 2);
+
+    X := -(gridWidth div 2) + leftExtent + (Index div rows) * colWidth;
+    Y := bottomY - cScreenHeight - ((Index mod rows) + 1) * rowHeight;
 end;
 // this function is just to determine whether we are running on a limited screen device
 function isPhone: Boolean; inline;
