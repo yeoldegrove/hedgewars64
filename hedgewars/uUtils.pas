@@ -671,12 +671,12 @@ end;
 procedure GetTeamHealthGridPosition(Index, Count: LongInt; out X, Y: LongInt);
 const
     margin = 20;
+    bottomMargin = 6;
     rowHeight = 20;
     leftExtent = 220;   // team name/flag drawn left of DrawHealthX
     rightExtent = 170;  // health bar drawn right of DrawHealthX
 var
-    cols, rows, maxCols, maxRows, colWidth, gridWidth,
-    bottomY, totalHeight: LongInt;
+    cols, rows, maxCols, maxRows, colWidth, gridWidth, bottomY: LongInt;
 begin
     if Count < 1 then
     begin
@@ -685,13 +685,13 @@ begin
         exit;
     end;
 
-    colWidth := cTeamHealthWidth + 80; // 208
+    colWidth := cTeamHealthWidth + 120; // 248
     maxCols := Max(1,
         (cScreenWidth - 2 * margin - leftExtent - rightExtent) div colWidth + 1);
     cols := Min(maxCols, Count);
     rows := (Count + cols - 1) div cols;
 
-    maxRows := Max(1, (cScreenHeight - 2 * margin) div rowHeight);
+    maxRows := Max(1, (cScreenHeight - margin - bottomMargin) div rowHeight);
     if rows > maxRows then
     begin
         rows := maxRows;
@@ -700,10 +700,8 @@ begin
             (cScreenWidth - 2 * margin - leftExtent - rightExtent) div Max(1, cols - 1));
     end;
 
-    totalHeight := rows * rowHeight;
     gridWidth := (cols - 1) * colWidth + leftExtent + rightExtent;
-    bottomY := Min(cScreenHeight - margin,
-                   (cScreenHeight + totalHeight) div 2);
+    bottomY := cScreenHeight - bottomMargin;
 
     X := -(gridWidth div 2) + leftExtent + (Index div rows) * colWidth;
     Y := bottomY - cScreenHeight - ((Index mod rows) + 1) * rowHeight;
