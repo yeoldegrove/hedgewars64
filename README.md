@@ -5,8 +5,10 @@
 This branch is based on the official Hedgewars 1.0.3 source commit
 `36be8c2a8` (the parent of the `1.0.3-release` tag commit) and extends the game
 to support **64 teams per match** with **at most 4 hedgehogs per team**
-(256 hedgehogs total). It also adds **64 team colors**, a multi-column team HUD
-and 72 seeded teams (64 human-playable plus 8 CPU) with nerdy names.
+(256 hedgehogs total). It also adds **64 team colors**, a **centered
+multi-column team HUD** that keeps every team visible, a **bold red arrow
+above the active hedgehog for 5 seconds** at the start of each turn, and
+72 seeded teams (64 human-playable plus 8 CPU) with nerdy names.
 
 The network protocol is bumped to **60**; unpatched 1.0.3 clients and old
 8-hog saves/demos are not compatible. Team files are seeded once per

@@ -468,6 +468,9 @@ else
     else
         bShowFinger:= true;
     end;
+if TurnTimeLeft > 0 then
+    TurnArrowStart:= RealTicks;
+
 IsGetAwayTime:= false;
 
 // turn start taunt: sndYesSir for own team, sndHmm for enemy or computer team

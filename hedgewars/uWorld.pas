@@ -2244,6 +2244,7 @@ begin
     bShowAmmoMenu:= false;
     bSelected:= false;
     bShowFinger:= false;
+    TurnArrowStart:= 0;
     Frames:= 0;
     WorldDx:= -512;
     WorldDy:= -256;

@@ -239,11 +239,34 @@ if TeamsArray[t] <> nil then
 
 end;
 
+procedure RenderTurnArrow(tx, ty: LongInt);
+var tipY, topY: LongInt;
+begin
+    tipY := ty;
+    if tipY < ViewTopY + 16 then
+        tipY := ViewTopY + 16;
+    if tipY > ViewBottomY - 8 then
+        tipY := ViewBottomY - 8;
+    topY := Max(ViewTopY + 4, tipY - 44);
+
+    // black outline
+    DrawLineOnScreen(tx, topY, tx, tipY - 12, 11, 0, 0, 0, $FF);
+    DrawLineOnScreen(tx - 14, tipY - 24, tx, tipY, 11, 0, 0, 0, $FF);
+    DrawLineOnScreen(tx + 14, tipY - 24, tx, tipY, 11, 0, 0, 0, $FF);
+
+    // bold red arrow
+    DrawLineOnScreen(tx, topY, tx, tipY - 12, 7, $FF, 0, 0, $FF);
+    DrawLineOnScreen(tx - 14, tipY - 24, tx, tipY, 7, $FF, 0, 0, $FF);
+    DrawLineOnScreen(tx + 14, tipY - 24, tx, tipY, 7, $FF, 0, 0, $FF);
+end;
+
 procedure RenderFinger(Gear: PGear; ox, oy: LongInt);
 var HH: PHedgehog;
     tx, ty, t: LongInt;
     dAngle: real;
+    showTurnArrow: boolean;
 begin
+    showTurnArrow:= (TurnArrowStart <> 0) and (RealTicks - TurnArrowStart < 5000);
     HH:= Gear^.Hedgehog;
     if HH^.Unplaced then
         exit;
@@ -254,8 +277,8 @@ begin
     if (CinematicScript) then
         exit;
 
-    // render finger (arrow pointing to hog)
-    if bShowFinger and ((Gear^.State and gstHHDriven) <> 0) then
+    // render finger or turn arrow (arrow pointing to hog)
+    if (bShowFinger or showTurnArrow) and ((Gear^.State and gstHHDriven) <> 0) then
         begin
         ty := oy - 32;
         // move finger higher up if tags or switching arrows are above hog
@@ -282,15 +305,20 @@ begin
                 ty:= max(ViewTopY + t, ty);
             end;
 
-        dAngle := DxDy2Angle(int2hwfloat(ty - oy), int2hwfloat(tx - ox)) + 90;
-
-        if (IsTooDarkToRead(HH^.Team^.Clan^.Color)) then
-            DrawSpriteRotatedF(sprFingerBackInv, tx, ty, RealTicks div 32 mod 16, 1, dAngle)
+        if showTurnArrow then
+            RenderTurnArrow(tx, ty)
         else
-            DrawSpriteRotatedF(sprFingerBack, tx, ty, RealTicks div 32 mod 16, 1, dAngle);
-        Tint(HH^.Team^.Clan^.Color shl 8 or $FF);
-        DrawSpriteRotatedF(sprFinger, tx, ty, RealTicks div 32 mod 16, 1, dAngle);
-        untint;
+            begin
+            dAngle := DxDy2Angle(int2hwfloat(ty - oy), int2hwfloat(tx - ox)) + 90;
+
+            if (IsTooDarkToRead(HH^.Team^.Clan^.Color)) then
+                DrawSpriteRotatedF(sprFingerBackInv, tx, ty, RealTicks div 32 mod 16, 1, dAngle)
+            else
+                DrawSpriteRotatedF(sprFingerBack, tx, ty, RealTicks div 32 mod 16, 1, dAngle);
+            Tint(HH^.Team^.Clan^.Color shl 8 or $FF);
+            DrawSpriteRotatedF(sprFinger, tx, ty, RealTicks div 32 mod 16, 1, dAngle);
+            untint;
+            end;
         end;
 end;
 
