@@ -2810,6 +2810,63 @@ begin
     ClanColorArray[7] := $ff8f5902;
     ClanColorArray[8] := $ffffff01;
 
+    // additional colors for 64-team support (indices 9..63)
+    ClanColorArray[9] := $ffb80000;
+    ClanColorArray[10] := $ffff7373;
+    ClanColorArray[11] := $ffc75a5a;
+    ClanColorArray[12] := $ffff6000;
+    ClanColorArray[13] := $ffb84500;
+    ClanColorArray[14] := $ffffa773;
+    ClanColorArray[15] := $ffc7835a;
+    ClanColorArray[16] := $ffffbf00;
+    ClanColorArray[17] := $ffb88a00;
+    ClanColorArray[18] := $ffffdc73;
+    ClanColorArray[19] := $ffc7ac5a;
+    ClanColorArray[20] := $ffa1b800;
+    ClanColorArray[21] := $ffedff73;
+    ClanColorArray[22] := $ffb9c75a;
+    ClanColorArray[23] := $ff80ff00;
+    ClanColorArray[24] := $ff5cb800;
+    ClanColorArray[25] := $ffb9ff73;
+    ClanColorArray[26] := $ff90c75a;
+    ClanColorArray[27] := $ff20ff00;
+    ClanColorArray[28] := $ff84ff73;
+    ClanColorArray[29] := $ff67c75a;
+    ClanColorArray[30] := $ff00ff40;
+    ClanColorArray[31] := $ff00b82e;
+    ClanColorArray[32] := $ff73ff96;
+    ClanColorArray[33] := $ff5ac775;
+    ClanColorArray[34] := $ff00ff9f;
+    ClanColorArray[35] := $ff00b873;
+    ClanColorArray[36] := $ff73ffca;
+    ClanColorArray[37] := $ff5ac79e;
+    ClanColorArray[38] := $ff00ffff;
+    ClanColorArray[39] := $ff00b8b8;
+    ClanColorArray[40] := $ff73ffff;
+    ClanColorArray[41] := $ff5ac7c7;
+    ClanColorArray[42] := $ff009fff;
+    ClanColorArray[43] := $ff0073b8;
+    ClanColorArray[44] := $ff73caff;
+    ClanColorArray[45] := $ff0040ff;
+    ClanColorArray[46] := $ff002eb8;
+    ClanColorArray[47] := $ff7396ff;
+    ClanColorArray[48] := $ff2000ff;
+    ClanColorArray[49] := $ff1700b8;
+    ClanColorArray[50] := $ff8473ff;
+    ClanColorArray[51] := $ff675ac7;
+    ClanColorArray[52] := $ff8000ff;
+    ClanColorArray[53] := $ff5c00b8;
+    ClanColorArray[54] := $ffb973ff;
+    ClanColorArray[55] := $ff905ac7;
+    ClanColorArray[56] := $ffdf00ff;
+    ClanColorArray[57] := $ffa100b8;
+    ClanColorArray[58] := $ffed73ff;
+    ClanColorArray[59] := $ffb95ac7;
+    ClanColorArray[60] := $ffff00bf;
+    ClanColorArray[61] := $ffb8008a;
+    ClanColorArray[62] := $ffff73dc;
+    ClanColorArray[63] := $ffff0060;
+
     // default sudden death water
 
     // deep water

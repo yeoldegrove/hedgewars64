@@ -20,6 +20,7 @@
 #include <QHBoxLayout>
 #include <QPushButton>
 #include <QComboBox>
+#include <QCompleter>
 #include <QLabel>
 #include <QLineEdit>
 #include <QTabWidget>
@@ -161,7 +162,11 @@ QLayout * PageEditTeam::bodyLayoutDefinition()
     // Player flags, combobox to select flag
     CBFlag = new QComboBox(GBoxTeam);
     CBFlag->setMaxCount(65535);
-    CBFlag->setMaxVisibleItems(50);
+    CBFlag->setMaxVisibleItems(20);
+    CBFlag->setEditable(true);
+    CBFlag->setInsertPolicy(QComboBox::NoInsert);
+    CBFlag->completer()->setCompletionMode(QCompleter::PopupCompletion);
+    CBFlag->completer()->setFilterMode(Qt::MatchContains);
     CBFlag->setIconSize(QSize(22, 15));
     CBFlag->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     GBTLayout->addWidget(CBFlag, 3, 1, 1, 2);
@@ -595,6 +600,7 @@ void PageEditTeam::loadTeam(const HWTeam & team)
     }
 
     CBGrave->setCurrentIndex(CBGrave->findText(team.grave()));
+    m_lastFlag = team.flag();
     CBFlag->setCurrentIndex(CBFlag->findData(team.flag()));
 
     CBFort->setCurrentIndex(CBFort->findData(team.fort()));
@@ -636,7 +642,12 @@ HWTeam PageEditTeam::data()
     team.setGrave(CBGrave->currentText());
     team.setFort(CBFort->itemData(CBFort->currentIndex()).toString());
     team.setVoicepack(CBVoicepack->currentText());
-    team.setFlag(CBFlag->itemData(CBFlag->currentIndex()).toString());
+    const int flagIndex = CBFlag->currentIndex();
+    if (flagIndex >= 0 && CBFlag->itemData(flagIndex).isValid())
+        team.setFlag(CBFlag->itemData(flagIndex).toString());
+    else
+        team.setFlag(m_lastFlag);
+    m_lastFlag = team.flag();
 
     QStandardItemModel * binds = DataManager::instance().bindsModel();
     for(int i = 0; i < BINDS_NUMBER; i++)

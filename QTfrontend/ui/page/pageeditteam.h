@@ -58,6 +58,7 @@ class PageEditTeam : public AbstractPage
         SquareLabel *FortPreview;
         QComboBox *CBGrave;
         QComboBox *CBFlag;
+        QString m_lastFlag;
         QLabel *CPUFlag;
         QLabel *CPUFlagLabel;
         QWidget *hboxCPUWidget;

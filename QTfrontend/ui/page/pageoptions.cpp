@@ -454,9 +454,8 @@ QLayout * PageOptions::bodyLayoutDefinition()
             OptionGroupBox * groupColors = new OptionGroupBox(":/res/Palette.png", tr("Custom colors"), this);
             rightColumn->addWidget(groupColors);
 
-            groupColors->layout()->setColumnStretch(0, 1);
-            groupColors->layout()->setColumnStretch(1, 1);
-            groupColors->layout()->setColumnStretch(2, 1);
+            for (int col = 0; col < 8; ++col)
+                groupColors->layout()->setColumnStretch(col, 1);
 
             // Color buttons
 
@@ -468,7 +467,8 @@ QLayout * PageOptions::bodyLayoutDefinition()
             {
                 QPushButton * btn = new QPushButton(this);
                 btn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
-                groupColors->layout()->addWidget(btn, i / 3, i % 3);
+                groupColors->layout()->addWidget(btn, i / 8, i % 8);
+                btn->setToolTip(tr("Color %1").arg(i));
                 btn->setStyleSheet(QString("background: %1").arg(model->item(i)->data().value<QColor>().name()));
                 m_colorButtons.append(btn);
                 connect(btn, SIGNAL(clicked()), mapper, SLOT(map()));
@@ -480,7 +480,7 @@ QLayout * PageOptions::bodyLayoutDefinition()
             // Reset default colors
 
             QPushButton * btn = new QPushButton(this);
-            groupColors->layout()->addWidget(btn, (model->rowCount() - 1) / 3 + 1, 0, 1, 3);
+            groupColors->layout()->addWidget(btn, (model->rowCount() - 1) / 8 + 1, 0, 1, 8);
             btn->setText(tr("Reset to default colors"));
             connect(btn, SIGNAL(clicked()), &DataManager::instance(), SLOT(resetColors()));
         }

@@ -2,6 +2,10 @@
 #include <QMouseEvent>
 #include <QWheelEvent>
 #include <QColor>
+#include <QMenu>
+#include <QWidgetAction>
+#include <QGridLayout>
+#include <QPushButton>
 
 #include "colorwidget.h"
 #include "hwconsts.h"
@@ -56,13 +60,42 @@ void ColorWidget::mousePressEvent(QMouseEvent * event)
     switch(event->button())
     {
         case Qt::LeftButton:
-            nextColor();
+            showColorMenu();
             break;
         case Qt::RightButton:
             previousColor();
             break;
         default:;
     }
+}
+
+void ColorWidget::showColorMenu()
+{
+    QMenu menu(this);
+    QWidget * grid = new QWidget(&menu);
+    QGridLayout * layout = new QGridLayout(grid);
+    layout->setContentsMargins(4, 4, 4, 4);
+    layout->setSpacing(2);
+
+    const int columns = 8;
+    const int count = m_colorsModel->rowCount();
+    for (int i = 0; i < count; ++i)
+    {
+        QPushButton * button = new QPushButton(grid);
+        button->setFixedSize(22, 22);
+        button->setToolTip(tr("Color %1").arg(i));
+        button->setStyleSheet(QString("background: %1; border: 1px solid #333;").arg(m_colorsModel->item(i)->data().value<QColor>().name()));
+        connect(button, &QPushButton::clicked, &menu, [this, &menu, i]() {
+            setColor(i);
+            menu.close();
+        });
+        layout->addWidget(button, i / columns, i % columns);
+    }
+
+    QWidgetAction * action = new QWidgetAction(&menu);
+    action->setDefaultWidget(grid);
+    menu.addAction(action);
+    menu.exec(mapToGlobal(QPoint(0, height())));
 }
 
 void ColorWidget::wheelEvent(QWheelEvent *event)

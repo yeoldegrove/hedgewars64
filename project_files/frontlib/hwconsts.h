@@ -55,8 +55,63 @@
                               UINT32_C(0xffe55bb0), /*! pink   */ \
                               UINT32_C(0xff20bf00), /*! green  */ \
                               UINT32_C(0xfffe8b0e), /*! orange */ \
-                              UINT32_C(0xff5f3605), /*! brown  */ \
+                              UINT32_C(0xff8f5902), /*! brown  */ \
                               UINT32_C(0xffffff01), /*! yellow */ \
+                              UINT32_C(0xffb80000), /*! 09 */ \
+                              UINT32_C(0xffff7373), /*! 10 */ \
+                              UINT32_C(0xffc75a5a), /*! 11 */ \
+                              UINT32_C(0xffff6000), /*! 12 */ \
+                              UINT32_C(0xffb84500), /*! 13 */ \
+                              UINT32_C(0xffffa773), /*! 14 */ \
+                              UINT32_C(0xffc7835a), /*! 15 */ \
+                              UINT32_C(0xffffbf00), /*! 16 */ \
+                              UINT32_C(0xffb88a00), /*! 17 */ \
+                              UINT32_C(0xffffdc73), /*! 18 */ \
+                              UINT32_C(0xffc7ac5a), /*! 19 */ \
+                              UINT32_C(0xffa1b800), /*! 20 */ \
+                              UINT32_C(0xffedff73), /*! 21 */ \
+                              UINT32_C(0xffb9c75a), /*! 22 */ \
+                              UINT32_C(0xff80ff00), /*! 23 */ \
+                              UINT32_C(0xff5cb800), /*! 24 */ \
+                              UINT32_C(0xffb9ff73), /*! 25 */ \
+                              UINT32_C(0xff90c75a), /*! 26 */ \
+                              UINT32_C(0xff20ff00), /*! 27 */ \
+                              UINT32_C(0xff84ff73), /*! 28 */ \
+                              UINT32_C(0xff67c75a), /*! 29 */ \
+                              UINT32_C(0xff00ff40), /*! 30 */ \
+                              UINT32_C(0xff00b82e), /*! 31 */ \
+                              UINT32_C(0xff73ff96), /*! 32 */ \
+                              UINT32_C(0xff5ac775), /*! 33 */ \
+                              UINT32_C(0xff00ff9f), /*! 34 */ \
+                              UINT32_C(0xff00b873), /*! 35 */ \
+                              UINT32_C(0xff73ffca), /*! 36 */ \
+                              UINT32_C(0xff5ac79e), /*! 37 */ \
+                              UINT32_C(0xff00ffff), /*! 38 */ \
+                              UINT32_C(0xff00b8b8), /*! 39 */ \
+                              UINT32_C(0xff73ffff), /*! 40 */ \
+                              UINT32_C(0xff5ac7c7), /*! 41 */ \
+                              UINT32_C(0xff009fff), /*! 42 */ \
+                              UINT32_C(0xff0073b8), /*! 43 */ \
+                              UINT32_C(0xff73caff), /*! 44 */ \
+                              UINT32_C(0xff0040ff), /*! 45 */ \
+                              UINT32_C(0xff002eb8), /*! 46 */ \
+                              UINT32_C(0xff7396ff), /*! 47 */ \
+                              UINT32_C(0xff2000ff), /*! 48 */ \
+                              UINT32_C(0xff1700b8), /*! 49 */ \
+                              UINT32_C(0xff8473ff), /*! 50 */ \
+                              UINT32_C(0xff675ac7), /*! 51 */ \
+                              UINT32_C(0xff8000ff), /*! 52 */ \
+                              UINT32_C(0xff5c00b8), /*! 53 */ \
+                              UINT32_C(0xffb973ff), /*! 54 */ \
+                              UINT32_C(0xff905ac7), /*! 55 */ \
+                              UINT32_C(0xffdf00ff), /*! 56 */ \
+                              UINT32_C(0xffa100b8), /*! 57 */ \
+                              UINT32_C(0xffed73ff), /*! 58 */ \
+                              UINT32_C(0xffb95ac7), /*! 59 */ \
+                              UINT32_C(0xffff00bf), /*! 60 */ \
+                              UINT32_C(0xffb8008a), /*! 61 */ \
+                              UINT32_C(0xffff73dc), /*! 62 */ \
+                              UINT32_C(0xffff0060), /*! 63 */ \
                               /*! add new colors here */ \
                               0 } /*! Keep this 0 at the end */
 

@@ -117,5 +117,60 @@ extern int years_since_foundation;
                               0xfffe8b0e, /* orange */ \
                               0xff8f5902, /* brown  */ \
                               0xffffff01, /* yellow */ \
+                              0xffb80000, /* 09 */ \
+                              0xffff7373, /* 10 */ \
+                              0xffc75a5a, /* 11 */ \
+                              0xffff6000, /* 12 */ \
+                              0xffb84500, /* 13 */ \
+                              0xffffa773, /* 14 */ \
+                              0xffc7835a, /* 15 */ \
+                              0xffffbf00, /* 16 */ \
+                              0xffb88a00, /* 17 */ \
+                              0xffffdc73, /* 18 */ \
+                              0xffc7ac5a, /* 19 */ \
+                              0xffa1b800, /* 20 */ \
+                              0xffedff73, /* 21 */ \
+                              0xffb9c75a, /* 22 */ \
+                              0xff80ff00, /* 23 */ \
+                              0xff5cb800, /* 24 */ \
+                              0xffb9ff73, /* 25 */ \
+                              0xff90c75a, /* 26 */ \
+                              0xff20ff00, /* 27 */ \
+                              0xff84ff73, /* 28 */ \
+                              0xff67c75a, /* 29 */ \
+                              0xff00ff40, /* 30 */ \
+                              0xff00b82e, /* 31 */ \
+                              0xff73ff96, /* 32 */ \
+                              0xff5ac775, /* 33 */ \
+                              0xff00ff9f, /* 34 */ \
+                              0xff00b873, /* 35 */ \
+                              0xff73ffca, /* 36 */ \
+                              0xff5ac79e, /* 37 */ \
+                              0xff00ffff, /* 38 */ \
+                              0xff00b8b8, /* 39 */ \
+                              0xff73ffff, /* 40 */ \
+                              0xff5ac7c7, /* 41 */ \
+                              0xff009fff, /* 42 */ \
+                              0xff0073b8, /* 43 */ \
+                              0xff73caff, /* 44 */ \
+                              0xff0040ff, /* 45 */ \
+                              0xff002eb8, /* 46 */ \
+                              0xff7396ff, /* 47 */ \
+                              0xff2000ff, /* 48 */ \
+                              0xff1700b8, /* 49 */ \
+                              0xff8473ff, /* 50 */ \
+                              0xff675ac7, /* 51 */ \
+                              0xff8000ff, /* 52 */ \
+                              0xff5c00b8, /* 53 */ \
+                              0xffb973ff, /* 54 */ \
+                              0xff905ac7, /* 55 */ \
+                              0xffdf00ff, /* 56 */ \
+                              0xffa100b8, /* 57 */ \
+                              0xffed73ff, /* 58 */ \
+                              0xffb95ac7, /* 59 */ \
+                              0xffff00bf, /* 60 */ \
+                              0xffb8008a, /* 61 */ \
+                              0xffff73dc, /* 62 */ \
+                              0xffff0060, /* 63 */ \
                               /* add new colors here */ \
                               0 }

@@ -37,6 +37,7 @@ protected:
     void wheelEvent(QWheelEvent * event);
     void nextColor();
     void previousColor();
+    void showColorMenu();
 };
 
 #endif // COLORWIDGET_H
