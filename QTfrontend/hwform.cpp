@@ -48,6 +48,10 @@
 #include <QSortFilterProxyModel>
 #include <QIcon>
 #include <QImage>
+#include <QDateTime>
+#include <QSet>
+#include <algorithm>
+#include <random>
 
 #if (QT_VERSION >= 0x040600)
 #include <QGraphicsEffect>
@@ -528,11 +532,109 @@ void HWForm::EditWeapons(QString oldWeaponsName, QString newWeaponsName, QString
     }
 }
 
+namespace {
+
+QStringList readNerdyNames(const QString & fileName)
+{
+    QStringList names;
+    QFile file(QString("physfs://Names/%1").arg(fileName));
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        QTextStream in(&file);
+        while (!in.atEnd())
+        {
+            const QString line = in.readLine().trimmed();
+            if (!line.isEmpty())
+                names.append(line);
+        }
+    }
+    return names;
+}
+
+void shuffleNames(QStringList & names, std::mt19937 & rng)
+{
+    std::shuffle(names.begin(), names.end(), rng);
+}
+
+}
+
+bool HWForm::SeedDefaultTeams(QStringList & teamslist)
+{
+    if (config->value("hedgewars64/teamsSeeded", false).toBool())
+        return false;
+
+    QStringList humanNames = readNerdyNames("nerdy_teams.txt");
+    QStringList cpuNames = readNerdyNames("nerdy_cpu_teams.txt");
+    QStringList hogNames = readNerdyNames("nerdy_hogs.txt");
+
+    if (humanNames.size() < 64 || cpuNames.size() < 8 || hogNames.size() < 288)
+        return false;
+
+    std::mt19937 rng(static_cast<unsigned>(QDateTime::currentMSecsSinceEpoch()));
+    shuffleNames(humanNames, rng);
+    shuffleNames(cpuNames, rng);
+    shuffleNames(hogNames, rng);
+
+    QStringList flags = DataManager::instance().entryList(
+                            "Graphics/Flags", QDir::Files, QStringList("*.png"));
+    flags.removeAll("cpu.png");
+    flags.removeAll("cpu_plain.png");
+    flags.removeAll("hedgewars.png");
+    if (flags.isEmpty())
+        flags.append("hedgewars");
+    shuffleNames(flags, rng);
+
+    QSet<QString> usedNames;
+    for (const QString & name : teamslist)
+        usedNames.insert(name);
+
+    const int cpuDifficulty[8] = {1, 2, 3, 4, 5, 2, 4, 3};
+    int hogIndex = 0;
+    int flagIndex = 0;
+
+    auto createTeam = [&](const QString & baseName, int difficulty)
+    {
+        QString teamName = baseName;
+        int suffix = 2;
+        while (usedNames.contains(teamName))
+            teamName = QString("%1 %2").arg(baseName).arg(suffix++);
+
+        HWTeam team(teamName);
+        team.setDifficulty(difficulty);
+        team.setNumHedgehogs(HEDGEHOGS_PER_TEAM);
+        team.setFlag(flags[flagIndex++ % flags.size()]);
+
+        for (int h = 0; h < HEDGEHOGS_PER_TEAM; ++h)
+        {
+            HWHog hog = team.hedgehog(h);
+            hog.Name = hogNames[hogIndex++ % hogNames.size()];
+            team.setHedgehog(h, hog);
+        }
+
+        HWNamegen::teamRandomHats(team, false);
+        HWNamegen::teamRandomGrave(team, false);
+        HWNamegen::teamRandomFort(team, false);
+        HWNamegen::teamLocalizedDefaultVoice(team, false);
+        team.saveToFile();
+
+        usedNames.insert(teamName);
+        teamslist.push_back(teamName);
+    };
+
+    for (int i = 0; i < 64; ++i)
+        createTeam(humanNames[i], 0);
+    for (int i = 0; i < 8; ++i)
+        createTeam(cpuNames[i], cpuDifficulty[i]);
+
+    config->setValue("hedgewars64/teamsSeeded", true);
+    config->sync();
+    return true;
+}
 void HWForm::UpdateTeamsLists()
 {
     QStringList teamslist = config->GetTeamsList();
 
-    if(teamslist.empty())
+    if(!SeedDefaultTeams(teamslist) && teamslist.empty())
     {
         QString currentNickName = config->value("net/nick", config->getRandomNick()).toString();
         QString teamName;

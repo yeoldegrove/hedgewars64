@@ -1,0 +1,64 @@
+Segfault Squad
+Null Pointer Exception
+Kernel Panic
+Stack Overflow
+Rubber Duck Debuggers
+Race Condition
+Infinite Loop
+Memory Leak
+Buffer Overflow
+Garbage Collectors
+Byte Brawlers
+Bit Flippers
+Logic Gates
+Turing Machines
+Lambda Legion
+Recursion Rangers
+Binary Bandits
+Hex Hunters
+Octal Outlaws
+Decimal Destroyers
+Cache Misses
+Deadlock Detectives
+Thread Schedulers
+Mutex Mafia
+Semaphore Squad
+Fork Bombers
+Shell Shockers
+Root Users
+Sudo Warriors
+Chmod Champions
+Grep Gurus
+Sed Sorcerers
+Awkward Avengers
+Vim Vipers
+Emacs Enforcers
+Regex Raiders
+Compiler Crusaders
+Linker Lords
+Loader Legends
+Debugger Dukes
+Breakpoint Brigades
+Watchpoint Wolves
+Core Dump Crew
+Page Fault Pirates
+Swap Space Spartans
+RAM Raiders
+ROM Rascals
+CPU Crushers
+GPU Gladiators
+FPGA Fighters
+Quantum Qubits
+Entangled Entities
+Photon Phalanx
+Neutrino Ninjas
+Tachyon Troopers
+Wormhole Wranglers
+Black Hole Bunch
+Event Horizon
+Singularity Squad
+Dark Matter Militia
+Antimatter Army
+Plasma Punks
+Laser Llamas
+Cyber Yetis
