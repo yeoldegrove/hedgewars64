@@ -97,7 +97,7 @@
  <developer_name>Hedgewars Project</developer_name>
  <launchable type="desktop-id">org.hedgewars.Hedgewars64.desktop</launchable>
  <releases>
-  <release version="1.0.3-64.1" date="2025-07-28"/>
+  <release version="1.0.3-64.5" date="2026-12-09"/>
  </releases>
  <content_rating type="oars-1.1">
   <content_attribute id="violence-cartoon">moderate</content_attribute>

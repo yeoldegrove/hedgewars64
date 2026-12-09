@@ -15,6 +15,29 @@ The network protocol is bumped to **60**; unpatched 1.0.3 clients and old
 8-hog saves/demos are not compatible. Team files are seeded once per
 configuration and can be deleted or edited normally.
 
+## Nix
+
+This repository is a Nix flake. It builds the fork from source with the
+nixpkgs Hedgewars derivation and exposes the client and game server as the
+`hedgewars64` package.
+
+```bash
+# run the client directly
+nix run github:yeoldegrove/hedgewars64
+
+# install the client and game server into a profile
+nix profile install github:yeoldegrove/hedgewars64
+```
+
+For a local checkout:
+
+```bash
+nix build .#hedgewars64
+./result/bin/hedgewars
+```
+
+The flake builds from source; it does not wrap the published Flatpak bundle.
+
 Description
 -----------
 This is the funniest and most addictive game you'll ever play—hilarious fun
