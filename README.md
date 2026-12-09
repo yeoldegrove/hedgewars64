@@ -23,6 +23,8 @@ nixpkgs Hedgewars derivation and exposes the client and game server as the
 
 ```bash
 # run the client directly
+# the default branch is hedgewars64; pin it explicitly if needed:
+# nix run github:yeoldegrove/hedgewars64/hedgewars64
 nix run github:yeoldegrove/hedgewars64
 
 # install the client and game server into a profile

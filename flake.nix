@@ -1,7 +1,7 @@
 {
   description = "Hedgewars 64: Hedgewars fork with 64 teams, 4 hedgehogs per team and 64 team colors";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
   outputs = { self, nixpkgs }:
     let
